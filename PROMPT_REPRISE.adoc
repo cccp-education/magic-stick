@@ -1,7 +1,7 @@
 = PROMPT REPRISE — magic-stick Session 088
 :session: 088
-:date: 2026-11-15
-:etat: EN ATTENTE
+:date: 2026-12-11
+:etat: Kotlin 2.5.0 aligné. EN ATTENTE
 
 == Session 087 — GBL-013-10 : actions `node24`-natives et Node 26 LTS
 
@@ -42,3 +42,8 @@ EPIC V-1 Validation Physique — 98% (boot hardware restant).
 . Cache downloads : `cache/downloads/` (hors build/, persiste entre cycles)
 . Espace disque minimum pour build : ~30GB
 . Local = Build, Tests = CI
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.

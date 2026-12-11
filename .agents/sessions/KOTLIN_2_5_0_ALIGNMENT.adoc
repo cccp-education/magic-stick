@@ -1,0 +1,8 @@
+= Kotlin 2.5.0 alignment — magic-stick
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+
+* Kotlin aligné `2.4.10 → 2.5.0` (toml local / force / plugin explicite selon le build).
+* Conventions `education.cccp.build.*` `0.0.27 → 0.0.28` (Kotlin 2.5.0 appliqué par la convention).
+* Compiles locaux + CI du push ; cadrage AsciiDoc Kernel `GBL-016`.
