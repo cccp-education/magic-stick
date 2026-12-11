@@ -1,5 +1,5 @@
 = PROMPT REPRISE — magic-stick Session 088
-:session: 088
+:session: 89
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. EN ATTENTE
 
