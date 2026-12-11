@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.bakery)
-    kotlin("jvm") version "2.1.20"
+    kotlin("jvm") version "2.5.0"
 }
 
 repositories {
