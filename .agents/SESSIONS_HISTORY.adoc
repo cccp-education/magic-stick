@@ -69,3 +69,13 @@ Le build ISO ne se déclenche plus à chaque push : il exige un flag explicite
 (tag `v*`, `build_iso: true` en dispatch/call, marqueur de commit ou variable
 de dépôt `MAGIC_STICK_BUILD_ISO`). Commit `f394332` ; variable de dépôt créée
 (`false`). Run `44217499547` annulé (son message citait le marqueur).
+
+
+text:::
+
+== Kotlin 2.5.0 alignment (2026-12-11)
+
+* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
+* Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
+
+text:::
