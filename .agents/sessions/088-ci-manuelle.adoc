@@ -1,0 +1,28 @@
+= Session 088 — CI de validation en manuel (vague S-430)
+:session: 088
+:date: 2026-12-17
+:statut: ✅ config-only, aucun code métier modifié, aucun bump
+
+== Fait
+
+* `.github/workflows/build.yml` : déclencheur `workflow_dispatch` seul
+  (plus de `push` ni de `pull_request`).
+* Les workflows de déploiement conservent leur `push` filtré (`paths` /
+  `paths-ignore` : doc, `.agents/**`, `.github/**`).
+
+== Motif
+
+Revue racine `CODE_REVIEW_CI_GOVERNANCE.adoc` (S-430) : 37-40 % des runs de
+validation étaient déclenchés par des commits de documentation, 12 runs/jour sur
+l'autorité, 28 % d'échecs transitoires (429/cache). Décisions CI-GOV-1/2/5.
+
+== Commande
+
+----
+gh workflow run build.yml --repo cccp-education/magic-stick
+----
+
+== Hors périmètre
+
+Aucun test, aucun code, aucune publication. Les tests restent la porte de la CI
+(déclenchée à la demande) ; localement, la compilation suffit.
