@@ -22,6 +22,9 @@ _Derniere mise a jour_ : Session 064 (01 mai 2026) — Audit contexte EAGER/LAZY
 | scripts/test-software.sh | OK | OK | Verification logiciels dans ISO squashfs (24 binaires/configs + reproducibility 14 versions vs versions.sh + vscode-update.sh) | Session 062
 | config/live-build/includes.chroot/usr/local/bin/smoke-test.sh | OK | OK | Smoke test QEMU fonctionnel (23 outils + docker-hello-world + vscode-update syntax) | Session 062
 | config/live-build/includes.chroot/usr/local/bin/vscode-update.sh | OK | OK | Script mise a jour VS Code dans /opt/ (download, compare, backup, replace, patch product.json) | Session 062
+| scripts/test-a11y.sh | OK | OK | Verification accessibilite (--static : configuration source ; mode ISO : binaires/paquets/config squashfs) | Session 089
+| config/live-build/includes.chroot/usr/local/bin/magic-stick-a11y-profile.sh | OK | OK | Application des profils a11y XFCE (high-contrast / large-font) via xfconf-query | Session 089
+| config/live-build/includes.chroot/usr/local/bin/magic-stick-a11y-orca.sh | OK | OK | Wrapper autostart Orca conditionnel (marqueur systeme/utilisateur ou parametre noyau) | Session 089
 |===
 
 == Dockerfiles
@@ -53,6 +56,7 @@ _Derniere mise a jour_ : Session 064 (01 mai 2026) — Audit contexte EAGER/LAZY
 | isoTestVNC | Exec | Test boot QEMU+VNC+noVNC (GUI) | Session 018
 | isoTestAB | Exec | Test A/B partition setup sur loopback device | Session 018
 | isoTestSoftware | Exec | Verify logiciels dans ISO squashfs (22 binaires + 3 config) | Session 025
+| isoTestA11y | Exec | Verify pile accessibilite dans ISO squashfs (orca, brltty, espeak-ng, profils, autostart) — cable dans isoTestFull | Session 089
 | isoTestSmoke | Exec | Smoke test QEMU (boot ISO + 24 tools) — **CI/CD session 062** | Session 062
 | isoTestFull | Default | Verify + boot + A/B partition | Session 018
 | isoTest | Default | Verify + Test boot | Session 007
@@ -74,7 +78,7 @@ _Derniere mise a jour_ : Session 064 (01 mai 2026) — Audit contexte EAGER/LAZY
 | 040-post-install-tweaks.chroot | OK | OK | NetworkManager, keyboard FR, services | Session 006
 | 050-setup-ubiquity.chroot | OK | OK | Raccourci Bureau + config ubiquity-dm | Session 007
 | 060-install-chroot-software.chroot | OK | OK | Installation logiciels chroot (Docker, Podman, Ollama, NVM, pnpm, Python, uv, SDKMAN+JDK25, ripgrep, fd, fzf, lazygit, xh, just, flatpak, JetBrains Toolbox, zsh, oh-my-zsh, starship, opencode, graphify, ffmpeg, VS Code, gh CLI). **EPIC 11 : versions pinnées, arch factorisé, checksums SHA256, dl_cached cache downloads session 057** | Session 057 |
-| 070-configure-xfce.chroot | OK | OK | Personnalisation XFCE : copie skel XML, xsettings Greybird+PaPirus, fix ownership + **XFCE menu custom categories Magic Stick *session 033*** | Session 033 |
+| 070-configure-xfce.chroot | OK | OK | Personnalisation XFCE : copie skel XML, xsettings Greybird+PaPirus, fix ownership + **XFCE menu custom categories Magic Stick *session 033*** + **profils a11y recopies et lanceurs chmod +x session 089** | Session 089 |
 | 080-cleanup-space.chroot | OK | OK | Purge pre-squashfs (apt clean, headers, dev libs, doc/man, locales, /tmp) | Session 042 |
 | 990-add-efi-support.binary | OK | OK | Support UEFI (grub-mkimage, shim, grub.cfg) | Session 013
 |===

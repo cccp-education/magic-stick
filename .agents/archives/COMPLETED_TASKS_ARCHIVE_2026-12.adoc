@@ -1,0 +1,16 @@
+= Archive des tâches terminées — Décembre 2026 (magic-stick)
+
+== S-089 — EPIC 17 : poste accessible (GBL-011-6) 🟡 partiel
+
+* **US-17-1 ✅** : `a11y.list.chroot` (orca, brltty, espeak-ng,
+  speech-dispatcher, at-spi2-core, libatk-adaptor), profils XFCE
+  high-contrast/large-font dans le skel + `magic-stick-a11y-profile.sh`,
+  autostart Orca conditionnel (`magic-stick-a11y-orca.sh` + desktop),
+  recopie des profils par le hook 070, raccourcis clavier menu/fenêtres.
+* **US-17-2 🟡 (partiel)** : `scripts/test-a11y.sh` (modes `--static` et ISO),
+  tâche Gradle `isoTestA11y` câblée dans `isoTestFull` ; reste test manuel
+  utilisateur (A3) et vérification QEMU du processus Orca.
+* **US-17-3 ✅** : `docs/ACCESSIBILITE.adoc` (configuration, validation,
+  limites déclarées A2).
+* Preuve statique : `bash scripts/test-a11y.sh --static` → 22/22 PASS.
+* Rapport `.agents/sessions/089-epic17-poste-accessible.adoc`.

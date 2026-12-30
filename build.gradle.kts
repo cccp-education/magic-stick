@@ -136,6 +136,16 @@ tasks.register<org.gradle.api.tasks.Exec>("isoTestSoftware") {
         "bash", "/magic-stick/scripts/test-software.sh", "/magic-stick/build/$isoName")
 }
 
+tasks.register<org.gradle.api.tasks.Exec>("isoTestA11y") {
+    group = "iso"
+    description = "Verify accessibility stack (orca, brltty, espeak-ng, profiles) inside the ISO squashfs via Docker"
+    dependsOn("dockerBuild")
+    commandLine("docker", "run", "--rm", "--privileged",
+        "-v", "$projDir:/magic-stick",
+        dockerImage,
+        "bash", "/magic-stick/scripts/test-a11y.sh", "/magic-stick/build/$isoName")
+}
+
 tasks.register("isoTest") {
     group = "iso"
     description = "Verify + boot test + smoke test the built ISO"
@@ -219,7 +229,7 @@ tasks.register<org.gradle.api.tasks.Exec>("isoTestVNC") {
 tasks.register("isoTestFull") {
     group = "iso"
     description = "Full test suite: verify + boot + A/B partition (GPT+GRUB ext2/gfxterm) + persistence + software + smoke"
-    dependsOn("isoVerify", "isoTestAB", "isoTestPersistence", "isoTestSoftware", "isoTestSmoke")
+    dependsOn("isoVerify", "isoTestAB", "isoTestPersistence", "isoTestSoftware", "isoTestA11y", "isoTestSmoke")
     finalizedBy("isoTestBoot")
 }
 

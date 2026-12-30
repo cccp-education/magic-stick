@@ -1,49 +1,42 @@
-= PROMPT REPRISE — magic-stick Session 088
-:session: 89
-:date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. EN ATTENTE
+= PROMPT REPRISE — magic-stick Session 090
+:session: 090
+:date: 2026-12-30
+:etat: EPIC 17 poste accessible — US-17-1/US-17-3 ✅, US-17-2 script+tâche ✅, test manuel restant
 
-== Session 087 — GBL-013-10 : actions `node24`-natives et Node 26 LTS
+== Session 089 — EPIC 17 : poste accessible (GBL-011-6)
 
-`build.yml` migré vers `actions/checkout@v7`, `actions/setup-java@v6`,
-`gradle/actions/setup-gradle@v6`, `actions/cache@v6`,
-`actions/upload-artifact@v7` ; `release.yml` vers `checkout@v7`. Aucun
-`setup-node` (build shell/Docker) ; image spécialisée conservée (S-086). CI
-« Build ISO » **verte** — run `43683441850` (commit `6c47ddd`). Rapport
-`.agents/sessions/087-gbl-013-10-node26-actions.adoc`.
+* US-17-1 ✅ : `a11y.list.chroot` (orca, brltty, espeak-ng,
+  speech-dispatcher, at-spi2-core, libatk-adaptor), profils XFCE
+  `high-contrast`/`large-font` + `magic-stick-a11y-profile.sh`, autostart
+  Orca conditionnel, hook 070, raccourcis clavier.
+* US-17-2 🟡 : `scripts/test-a11y.sh` (`--static` = 22/22 PASS ; mode ISO) +
+  tâche `isoTestA11y` ; reste test manuel A3 + QEMU processus Orca.
+* US-17-3 ✅ : `docs/ACCESSIBILITE.adoc` (limites déclarées A2).
+* Rapport `.agents/sessions/089-epic17-poste-accessible.adoc`.
 
 == Mission en cours
 
-Maintenance (aucune mission de contenu ouverte).
-EPIC 16 Virtual Appliance — 60% (US-1→5 faits, US-6 test restant).
-EPIC V-1 Validation Physique — 98% (boot hardware restant).
+Maintenance ; EPIC 17 finaliser la validation réelle (ISO/QEMU + test
+utilisateur). EPIC 16 Virtual Appliance 60% (US-6 test restant).
+EPIC V-1 Validation Physique 98% (boot hardware restant).
 
 == Bloqueur actif
 
 *Aucun.*
 
-== A faire (Session 088)
+== A faire (Session 090)
 
-. Rebuild ISO 0.1.15 → `./gradlew isoBuild` (timeout 120 min, ~30GB requis)
-. Tester VNC : 4 modes ISOLINUX BIOS + entrée GRUB Headless serial
-. EPIC 16 US-6 : Test QEMU headless (boot qcow2, SSH + serial-getty + virtio)
-. EPIC 16 US-6 : Tâche Gradle isoTestVirtual
-. Publier ISO 0.1.15 sur SourceForge
-. Publier image Docker CLI sur DockerHub
-. EPIC 15 US-4 : Hook chroot SSH (vérifier si déjà couvert par 055)
+. EPIC 17 : rebuild ISO (`./gradlew isoBuild`, timeout 120 min, ~30GB) puis
+  `./gradlew isoTestA11y` ; consigner le test manuel Orca/BRLTTY (A3).
+. EPIC 18 : mode formation hors-ligne (US-18-1→3, dépend document/capsule).
+. Rebuild ISO 0.1.15 → tester VNC ; EPIC 16 US-6 test QEMU headless.
+. Publier ISO 0.1.15 sur SourceForge ; image Docker CLI sur DockerHub.
+. EPIC 15 US-4 : Hook chroot SSH (vérifier si couvert par 055).
 
 == Rappels
 
 . Commit/push/merge autorisés (décision pilote 2026-09-17). Ne JAMAIS commiter de secret.
 . Remote : cccp-education/magic-stick
-. Clé USB : /dev/sda, 5 partitions, System A=v0.1.14, System B=vide
-. sudo password dans `mdp.txt` (`issa`)
-. Build ISO : 30-60 min, lancer avec timeout long
-. Cache downloads : `cache/downloads/` (hors build/, persiste entre cycles)
-. Espace disque minimum pour build : ~30GB
-. Local = Build, Tests = CI
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+. Local = Build, Tests = CI (hors office). Pour ce lot : preuve statique.
+. Build ISO : 30-60 min, lancer avec timeout long ; cache `cache/downloads/`.
+. `site.yml` gitignoré — ne jamais lire.

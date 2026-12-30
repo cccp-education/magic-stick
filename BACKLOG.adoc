@@ -193,24 +193,24 @@ _Constat mesuré sur disque._
 | Aligner sur JDK 25 (cohérence avec les conventions de build).
 |===
 
-== EPIC 17 : Poste accessible (lecteur d'écran + Braille) 🔴 À FAIRE
+== EPIC 17 : Poste accessible (lecteur d'écran + Braille) 🟡 EN COURS (S-089)
 
 **Priorité** : HAUTE
 **Objectif** : rendre le poste bootable utilisable sans vision, sans installation et sans réseau.
 
-=== US-17-1 : Pile d'accessibilité préinstallée
-* [ ] `orca` (lecteur d'écran), `brltty` (Braille), `espeak-ng` (synthèse) dans `config/live-build/package-lists/a11y.list.chroot`
-* [ ] Profils de contraste élevé et taille de police dans le skel XFCE
-* [ ] `orca` lancé automatiquement en session live (autostart conditionnel)
-* [ ] Navigation clavier complète du menu et du terminal
+=== US-17-1 : Pile d'accessibilité préinstallée ✅ TERMINE (S-089)
+* [x] `orca` (lecteur d'écran), `brltty` (Braille), `espeak-ng` (synthèse) dans `config/live-build/package-lists/a11y.list.chroot`
+* [x] Profils de contraste élevé et taille de police dans le skel XFCE
+* [x] `orca` lancé automatiquement en session live (autostart conditionnel)
+* [x] Navigation clavier complète du menu et du terminal
 
-=== US-17-2 : Validation de l'accessibilité du poste
-* [ ] Script `scripts/test-a11y.sh` : vérifie la présence des paquets, le lancement d'Orca, le service BRLTTY
-* [ ] Tâche Gradle `isoTestA11y` (QEMU, vérification des processus)
-* [ ] Test manuel documenté avec une personne concernée (lecteur d'écran réel)
+=== US-17-2 : Validation de l'accessibilité du poste 🟡 PARTIEL (S-089)
+* [x] Script `scripts/test-a11y.sh` : vérifie la présence des paquets, le lancement d'Orca, le service BRLTTY (`--static` : configuration source ; mode ISO : squashfs)
+* [x] Tâche Gradle `isoTestA11y` (vérification statique squashfs via Docker, câblée dans `isoTestFull`) — vérification QEMU des processus Orca/BRLTTY restante
+* [ ] Test manuel documenté avec une personne concernée (lecteur d'écran réel) — porte A3
 
-=== US-17-3 : Documentation
-* [ ] `docs/ACCESSIBILITE.adoc` : limites connues, configuration Orca/BRLTTY, procédure de démarrage assistée
+=== US-17-3 : Documentation ✅ TERMINE (S-089)
+* [x] `docs/ACCESSIBILITE.adoc` : limites connues, configuration Orca/BRLTTY, procédure de démarrage assistée
 
 == EPIC 18 : Mode formation hors-ligne 🔴 À FAIRE
 

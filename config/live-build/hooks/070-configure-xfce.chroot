@@ -104,6 +104,19 @@ if [ -f /etc/xdg/autostart/magic-stick-welcome.desktop ]; then
        "${USER_HOME}/.config/autostart/"
 fi
 
+# Copy accessibility profiles from skel (for pre-existing user homes)
+if [ -d /etc/skel/.config/magic-stick/a11y ]; then
+    mkdir -p "${USER_HOME}/.config/magic-stick/a11y"
+    cp -r /etc/skel/.config/magic-stick/a11y/. \
+       "${USER_HOME}/.config/magic-stick/a11y/"
+fi
+
+# Ensure accessibility launchers are executable
+for _a11y_bin in /usr/local/bin/magic-stick-a11y-profile.sh \
+                 /usr/local/bin/magic-stick-a11y-orca.sh; do
+    [ -f "${_a11y_bin}" ] && chmod +x "${_a11y_bin}"
+done
+
 # Fix ownership
 chown -R "${USERNAME}:${USERNAME}" "${USER_HOME}/.config"
 

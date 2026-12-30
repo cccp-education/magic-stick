@@ -1,0 +1,85 @@
+= Session 089 — EPIC 17 : poste accessible (GBL-011-6)
+:toc: left
+:icons: font
+
+:session: 089
+:date: 2026-12-30
+:type: accessibilité (GBL-011-6)
+:statut: 🟡 PARTIEL — US-17-1/US-17-3 ✅, US-17-2 script + tâche ✅, test manuel A3 restant
+
+== Contexte
+
+Suite de l'audit accessibilité du 2026-11-01 (GBL-011). Le poste Magic Stick
+ne comportait ni Orca, ni BRLTTY, ni espeak-ng, ni profil d'accessibilité, ni
+documentation (constat O-1 de `BACKLOG.adoc`). Cette session livre le lot
+indépendant EPIC 17 côté poste (cible hors `office/` : preuve statique, aucun
+test/check Gradle local).
+
+== Réalisé (US-17-1 — pile d'accessibilité)
+
+* `config/live-build/package-lists/a11y.list.chroot` créé :
+  `orca`, `brltty`, `espeak-ng`, `speech-dispatcher`, `at-spi2-core`,
+  `libatk-adaptor`.
+* Profils XFCE dans le skel
+  (`/etc/skel/.config/magic-stick/a11y/high-contrast.conf` et
+  `large-font.conf`) + script `magic-stick-a11y-profile.sh` (application via
+  `xfconf-query`, `--list`).
+* Autostart conditionnel : `magic-stick-orca.desktop` →
+  `magic-stick-a11y-orca.sh`, lancé seulement si marqueur système
+  `/etc/magic-stick/a11y-enabled`, marqueur utilisateur
+  `~/.config/magic-stick/a11y/enabled` ou paramètre noyau
+  `magic-stick-a11y`/`accessibility`.
+* Hook `070-configure-xfce.chroot` : recopie des profils a11y dans le home
+  existant et `chmod +x` des lanceurs.
+* Navigation clavier : raccourcis `Super+A` (menu), `Alt+Tab` /
+  `Shift+Alt+Tab` (fenêtres) ajoutés ; `Super+R`, `Super+T`, `Super+F`,
+  `Super+1..4` déjà présents.
+
+== Réalisé (US-17-2 — validation)
+
+* `scripts/test-a11y.sh` : mode `--static` (configuration source) et mode ISO
+  (montage ISO + extraction squashfs, vérification binaires/paquets/config).
+* Tâche Gradle `isoTestA11y` (Exec Docker) ajoutée et câblée dans
+  `isoTestFull`.
+* Reste : test manuel avec une personne concernée (porte A3) et vérification
+  QEMU du processus Orca (non exécutée ici).
+
+== Réalisé (US-17-3 — documentation)
+
+* `docs/ACCESSIBILITE.adoc` : pile, profils, autostart, raccourcis, validation,
+  limites déclarées (A2). Aucune déclaration d'accessibilité complète
+  (porte A1/A2/A3 non satisfaite : pas de test d'usage).
+
+== Preuves (statiques)
+
+|===
+| Commande | Résultat
+| `bash -n scripts/*.sh` + scripts a11y | OK
+| `bash -n config/live-build/hooks/070-configure-xfce.chroot` | OK
+| `bash scripts/test-a11y.sh --static` | ✅ 22/22 PASS, 0 FAIL
+| `git status` / secrets | aucun secret, aucun fichier gitignoré lu
+| Tests locaux Gradle | interdits (hors `office/` : Local = Build)
+|===
+
+== Fichiers touchés
+
+Créés : `config/live-build/package-lists/a11y.list.chroot`,
+`config/live-build/includes.chroot/etc/skel/.config/magic-stick/a11y/*.conf`,
+`config/live-build/includes.chroot/usr/local/bin/magic-stick-a11y-profile.sh`,
+`config/live-build/includes.chroot/usr/local/bin/magic-stick-a11y-orca.sh`,
+`config/live-build/includes.chroot/etc/xdg/autostart/magic-stick-orca.desktop`,
+`scripts/test-a11y.sh`, `docs/ACCESSIBILITE.adoc`.
+Modifiés : `config/live-build/hooks/070-configure-xfce.chroot`,
+`config/live-build/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`,
+`build.gradle.kts`.
+Gouvernance : ce rapport, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+`.agents/SESSIONS_HISTORY.adoc`, `.agents/SCRIPT_VERIFICATION.adoc`,
+`.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`, `BACKLOG.adoc`,
+`TODO.adoc`.
+
+== Suite
+
+* Rebuild ISO (`./gradlew isoBuild`) puis `./gradlew isoTestA11y` (QEMU/ISO
+  réel) ; test manuel Orca/BRLTTY documenté (A3).
+* EPIC 18 (mode formation hors-ligne) reste ouvert ; US-18-3 (matériel
+  accessible embarqué) dépend de `document`/`capsule`.

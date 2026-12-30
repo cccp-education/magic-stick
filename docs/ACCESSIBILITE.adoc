@@ -1,0 +1,115 @@
+= Accessibilité du poste Magic Stick
+:toc: left
+:toclevels: 2
+:icons: font
+
+[abstract]
+--
+Ce document décrit la pile d'accessibilité embarquée dans l'ISO Magic Stick,
+sa configuration et ses limites connues (EPIC 17 — GBL-011-6).
+
+Aucune promesse d'accessibilité complète n'est faite : le poste est
+**partiellement** validé (voir « Limites » et porte d'acceptation A1/A2/A3).
+--
+
+== 1. Pile embarquée
+
+La liste `config/live-build/package-lists/a11y.list.chroot` installe les
+paquets suivants dans le système live :
+
+[cols="2,4", options="header"]
+|===
+| Paquet | Rôle
+
+| `orca` | lecteur d'écran (AT-SPI, synthèse vocale)
+| `brltty` | terminal Braille (plages USB/série)
+| `espeak-ng` | synthèse vocale (moteur par défaut, hors ligne)
+| `speech-dispatcher` | relai synthèse vocale (requis par Orca)
+| `at-spi2-core` / `libatk-adaptor` | bus d'accessibilité pour les applications GTK/XFCE
+|===
+
+== 2. Profils XFCE
+
+Deux profils sont livrés dans le skel (`/etc/skel/.config/magic-stick/a11y/`)
+et recopiés dans le home de l'utilisateur `magic` par le hook
+`070-configure-xfce.chroot` :
+
+* `high-contrast.conf` — thème GTK `HighContrast`, icônes `HighContrast`,
+  curseur 32 px ;
+* `large-font.conf` — polices `Noto Sans 16` / `Noto Mono 16`, DPI 120,
+  curseur 32 px.
+
+Application (session XFCE) :
+
+[source,bash]
+----
+magic-stick-a11y-profile.sh high-contrast
+magic-stick-a11y-profile.sh large-font
+magic-stick-a11y-profile.sh --list
+----
+
+== 3. Lecteur d'écran au démarrage
+
+`orca` n'est **pas** lancé par défaut. L'autostart
+`/etc/xdg/autostart/magic-stick-orca.desktop` appelle le wrapper
+`/usr/local/bin/magic-stick-a11y-orca.sh`, qui ne démarre `orca --replace`
+que si **l'un** des marqueurs suivants est présent :
+
+* fichier système `/etc/magic-stick/a11y-enabled` ;
+* fichier utilisateur `~/.config/magic-stick/a11y/enabled` ;
+* paramètre noyau `magic-stick-a11y` ou `accessibility` sur la ligne de
+  commande du noyau.
+
+Activation sans écran (exemple) :
+
+[source,bash]
+----
+mkdir -p ~/.config/magic-stick/a11y
+touch ~/.config/magic-stick/a11y/enabled
+----
+
+== 4. Navigation clavier
+
+Les raccourcis XFCE du skel couvrent :
+
+[cols="2,3", options="header"]
+|===
+| Raccourci | Action
+| `Super+R` / `Super+A` | menu des applications (xfce4-appfinder)
+| `Super+T` / `Ctrl+Alt+T` | terminal
+| `Super+F` | gestionnaire de fichiers
+| `Alt+Tab` / `Shift+Alt+Tab` | fenêtre suivante / précédente
+| `Super+1..4` | bureaux virtuels
+| `Alt+F4` | fermer la fenêtre
+|===
+
+== 5. Validation
+
+[source,bash]
+----
+bash scripts/test-a11y.sh --static
+bash scripts/test-a11y.sh /chemin/magic-stick_X.Y.Z.iso
+./gradlew isoTestA11y
+----
+
+`--static` vérifie la configuration source (listes de paquets, profils,
+autostart, raccourcis, syntaxe des scripts). Le mode ISO monte le squashfs
+et vérifie les binaires, les paquets installés et les fichiers de
+configuration. La tâche Gradle `isoTestA11y` exécute le mode ISO via Docker.
+
+== 6. Limites connues (déclaration A2)
+
+* Le lancement réel d'Orca et le service BRLTTY ne sont **pas** vérifiés en
+  QEMU par `test-a11y.sh` (vérification statique du squashfs uniquement).
+* Aucun test d'usage avec une personne concernée n'a encore été consigné
+  (porte d'acceptation A3).
+* Les paquets proviennent des dépôts Ubuntu ; la version exacte dépend du
+  snapshot de build (pas de pinning dédié dans `scripts/lib/versions.sh`).
+* La synthèse vocale par défaut est hors ligne (`espeak-ng`) ; les voix
+  Piper/neurales ne sont pas préinstallées.
+* Le mode « formation hors-ligne » et l'embarquement du matériel accessible
+  restent du périmètre EPIC 18 (non livrés ici).
+
+En conséquence, le poste **ne peut pas** être déclaré « accessible » au sens
+de la porte GBL-011 (A1 + A2 + A3) tant que le test d'usage et la validation
+d'exécution n'auront pas été consignés.

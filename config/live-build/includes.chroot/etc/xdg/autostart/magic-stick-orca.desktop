@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Magic Stick Orca Screen Reader
+Exec=/usr/local/bin/magic-stick-a11y-orca.sh
+OnlyShowIn=XFCE;
+NoDisplay=true
+StartupNotify=false
+Terminal=false

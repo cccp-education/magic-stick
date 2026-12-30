@@ -1,9 +1,10 @@
 = Historique des Sessions — Magic Stick
 
-_Derniere mise a jour_ : 2026-11-14 (session 085)
+_Derniere mise a jour_ : 2026-12-30 (session 089)
 
 |===
 | # | Date | Type | Sujet | Score
+| 089 | 30 dec. 2026 | feat+governance | EPIC 17 — poste accessible (GBL-011-6) : pile a11y, profils, autostart, docs, test-a11y `--static` 22/22 ; test manuel A3 restant | 8/10
 | 087 | 15 nov. 2026 | ci | GBL-013-10 — actions `node24`-natives et Node 26 LTS (checkout v7, setup-java v6, setup-gradle v6, cache v6, upload-artifact v7) ; Build ISO verte `43683441850` | 8/10
 | 085 | 14 nov. 2026 | publication | CNV-17 — JitPack canal unique (shim conventions `0.0.17`, site/ISO hors canal Maven) | 8/10
 | 083 | 19 juin 2026 | fix | Fix Docker build — retrait --tmpfs /tmp dans isoBuild task | 9/10
@@ -77,6 +78,21 @@ de dépôt `MAGIC_STICK_BUILD_ISO`). Commit `f394332` ; variable de dépôt cré
 
 * Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
+
+'''
+
+== Session 089 — EPIC 17 : poste accessible (GBL-011-6) — 2026-12-30
+
+US-17-1 ✅ : `a11y.list.chroot` (orca, brltty, espeak-ng, speech-dispatcher,
+at-spi2-core, libatk-adaptor), profils XFCE `high-contrast`/`large-font` dans
+le skel + `magic-stick-a11y-profile.sh`, autostart Orca conditionnel
+(`magic-stick-a11y-orca.sh` + `magic-stick-orca.desktop`), hook 070 recopie
+les profils, raccourcis clavier menu/fenêtres. US-17-2 🟡 : `scripts/test-a11y.sh`
+(`--static` 22/22 PASS, mode ISO) + tâche Gradle `isoTestA11y` câblée dans
+`isoTestFull` ; reste test manuel utilisateur A3 et QEMU processus Orca.
+US-17-3 ✅ : `docs/ACCESSIBILITE.adoc` (limites A2). Rapport
+`.agents/sessions/089-epic17-poste-accessible.adoc`. Zéro test/check Gradle
+local (hors office), zéro secret, zéro publication.
 
 '''
 

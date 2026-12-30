@@ -19,5 +19,5 @@ _Pense-bête informel. Pour les priorités, voir BACKLOG.adoc_
 * EPIC 16 US-6 : Test QEMU headless (boot qcow2, SSH + serial-getty + virtio)
 * EPIC 16 US-6 : Tâche Gradle isoTestVirtual
 * EPIC 16 US-5 : Mettre à jour README pour mode virtual appliance
-* EPIC 17 : Pile d'accessibilité (Orca, BRLTTY, espeak) + validation au boot
+* EPIC 17 : Pile d'accessibilité (Orca, BRLTTY, espeak) ✅ S-089 ; reste test manuel utilisateur (A3) + vérification QEMU processus Orca/BRLTTY (US-17-2)
 * EPIC 18 : Mode formation hors-ligne (images + modèles + supports accessibles)
